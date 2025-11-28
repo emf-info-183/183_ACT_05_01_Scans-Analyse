@@ -64,7 +64,7 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
 #### Démarrage et configuration (proxy)
 
 <!-- markdownlint-disable no-emphasis-as-heading -->
-**Actions**
+*Actions*
 
 - Lancer ZAP.
 - Aller dans Démarrage rapide → Manuel Explore.
@@ -73,13 +73,13 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
 - Naviguer librement dans l’application (home, produits, login, register…).
 
 <!-- markdownlint-disable no-emphasis-as-heading -->
-**Points à observer**
+*Points à observer*
 
 - La fenêtre History se remplit avec chaque requête.
 - ZAP affiche les méthodes HTTP, les URLs, les statuts, la taille des réponses, etc.
 
 <!-- markdownlint-disable no-emphasis-as-heading -->
-**Questions**
+*Questions*
 
 - Quelles sont les méthodes HTTP observées ?
 - Quels paramètres sont envoyés dans une requête de login ou lorsque vous ajoutez un jus dans votre panier ?
@@ -89,7 +89,7 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
 #### Exploration automatique — Spider
 
 <!-- markdownlint-disable no-emphasis-as-heading -->
-**Actions**
+*Actions*
 
 - Choisir une requête sensible :
   - /login, /register, /cart, /api/orders, /api/products, etc.
@@ -102,7 +102,7 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
   - Données retournées (fuite de données, métadonnées inutiles…)
 
 <!-- markdownlint-disable no-emphasis-as-heading -->
-**Questions**
+*Questions*
 
 Sécurité des données transmises:
 
@@ -127,14 +127,14 @@ Contrôles côté serveur
 #### Exploration automatique - Spider
 
 <!-- markdownlint-disable no-emphasis-as-heading -->
-**Actions**
+*Actions*
 
 - Dans l’arborescence Sites, repérez l’URL du site → clic droit → Attaque → Client Spider → validez les réglages → Démarrer.
 - Surveillez en direct les URL découvertes, les paramètres trouvés et l’évolution de l’arborescence.
 - À la fin, comparez l’arborescence avant/après et identifiez les pages que vous n’aviez pas visitées manuellement.
 
 <!-- markdownlint-disable no-emphasis-as-heading -->
-**Questions**
+*Questions*
 
 - Combien d’URL nouvelles ont été découvertes ?
 - Quelles pages/ressources n’étaient pas visibles dans l’interface mais ont été trouvées automatiquement ?
@@ -144,13 +144,13 @@ Contrôles côté serveur
 
 #### Exploration avancée — Ajax Spider
 
-**Actions**
+*Actions*
 
 - Dans Sites, sélectionnez l’URL → clic droit → Attaque → Ajax Spider… → lancez l’exploration.
 - Observez la navigation automatique dans le navigateur intégré : clics simulés, chargements dynamiques, requêtes Ajax interceptées.
 - Comparez ensuite les URL trouvées avec celles du Spider classique.
 
-**Questions**
+*Questions*
 
 - L’Ajax Spider a-t-il découvert des URL supplémentaires par rapport au Spider classique ? Lesquelles ?
 - Quels endpoints ou actions dynamiques (JS, XHR, API) ont été repérés uniquement via l’Ajax Spider ?
@@ -160,13 +160,13 @@ Contrôles côté serveur
 
 #### Scan actif — Active Scan
 
-**Actions**
+*Actions*
 
 - Dans Sites, sélectionnez l’URL → clic droit → Include in Context (Default Context).
 - Ensuite → clic droit → Attaque → Analyse/Balayage active… → lancez le scan.
 - Surveillez les tests exécutés (injections, XSS, vérifications de headers, fuzzing automatique) et observez les alertes générées dans le panneau dédié.
 
-**Questions**
+*Questions*
 
 - Quelle est la première alerte détectée ? Quel niveau de risque lui est associé ?
 - Le scan signale-t-il des headers de sécurité manquants (CSP, X-Frame-Options, HSTS…) ? Lesquels ?
