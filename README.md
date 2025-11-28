@@ -1,3 +1,4 @@
+<!-- markdownlint-disable no-emphasis-as-heading -->
 # Scans et analyse
 
 |Temps à disposition|90'|
@@ -9,7 +10,7 @@
 
 Dans cette activité **“Scans et analyse”**, vous allez découvrir comment analyser une application Web à l’aide d’outils professionnels utilisés dans le domaine de la cybersécurité. L’application sur laquelle vous travaillerez est **OWASP Juice Shop**, une application Web moderne développée en Node.js et Angular. Elle sert de support pédagogique pour apprendre à observer le comportement d’un site, analyser son architecture et comprendre les échanges entre le navigateur et le serveur. Il s'agit d'un site de commerce de jus de fruits. Pour faciliter le démarrage, elle vous est fournie dans le projet sous forme de **container Docker déjà prêt à l’emploi**, ce qui vous permet de la lancer rapidement et de travailler dans un environnement isolé.
 
-Une fois l’application en place, vous allez prendre en main trois outils essentiels : **OWASP ZAP**, **Burp Suite Community** et **Nikto**. Chacun de ces outils vous permettra d’aborder l’analyse sous un angle différent. L’objectif est de vous familiariser avec leurs interfaces, leurs fonctionnalités et leur rôle dans un processus complet d’audit d’application Web.
+Une fois l’application en place, vous allez prendre en main trois outils essentiels : **OWASP ZAP** ou **Burp Suite Community**. Chacun de ces outils vous permettra d’aborder l’analyse sous un angle différent. 
 
 Voici ce que vous pourrez, entre autres, faire avec ces outils :
 
@@ -29,21 +30,14 @@ Voici ce que vous pourrez, entre autres, faire avec ces outils :
 - Utiliser “Repeater” pour analyser en profondeur le fonctionnement d’un service.
 - Comprendre comment un attaquant construit et manipule des requêtes.
 
-### Nikto
+L’objectif de cet activité est de vous familiariser avec l'interfaces, les fonctionnalités et le rôle dans un processus complet d’audit d’application Web de l'application OWASP ZAP.
 
-- Scanner rapidement la surface HTTP de l’application.
-- Identifier les en-têtes serveur et configurations faibles.
-- Détecter des fichiers et ressources potentiellement exposés.
-- Obtenir une vue d’ensemble simple mais efficace sur les composants accessibles.
+Cette activité vous permettra de comprendre comment ces outils sont utilisés, **de manière générale** dans un audit de sécurité et de développer votre capacité d’analyse.
 
-Cette activité vous permettra de comprendre comment ces outils sont utilisés dans un audit de sécurité, de développer votre capacité d’analyse et de préparer les étapes suivantes, où vous investiguerez plus en profondeur le comportement d’une application Web.
 
 ## Travail à réaliser
 
-L'objectif général de cette activité est de vous amenez à explorer une application Web vulnérable, à intercepter le trafic, à cartographier l’application, puis à identifier des défauts de configuration et vulnérabilités simples via trois approches différentes :
-
-- Proxy interactif (ZAP / Burp)
-- Scan automatisé (Nikto)
+L'objectif général de cette activité est de vous amenez à explorer une application Web vulnérable, à intercepter le trafic, à cartographier l’application, puis à identifier des défauts de configuration et vulnérabilités simples :
 
 ### OWASP Juice Shop
 
@@ -63,7 +57,6 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
 
 #### Démarrage et configuration (proxy)
 
-<!-- markdownlint-disable no-emphasis-as-heading -->
 *Actions*
 
 - Lancer ZAP.
@@ -72,23 +65,21 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
 - Ouvrir le navigateur contrôlé par ZAP.
 - Naviguer librement dans l’application (home, produits, login, register…).
 
-<!-- markdownlint-disable no-emphasis-as-heading -->
 *Points à observer*
 
 - La fenêtre History se remplit avec chaque requête.
 - ZAP affiche les méthodes HTTP, les URLs, les statuts, la taille des réponses, etc.
 
-<!-- markdownlint-disable no-emphasis-as-heading -->
 *Questions*
 
 - Quelles sont les méthodes HTTP observées ?
 - Quels paramètres sont envoyés dans une requête de login ou lorsque vous ajoutez un jus dans votre panier ?
 - Y a-t-il des cookies ? Si oui, que contiennent-ils ?
-- Quels en-têtes HTTP repères-tu ? A quoi servent-ils ?
+- Quels en-têtes HTTP repères-vous ? A quoi servent-ils ?
+- Où trouvez-vous les éventuelles alertes relevées dans durant cette exploration manuelle ? De quel type sont-elles ?
 
-#### Exploration automatique — Spider
+#### Analyse d’une requête individuelle
 
-<!-- markdownlint-disable no-emphasis-as-heading -->
 *Actions*
 
 - Choisir une requête sensible :
@@ -101,7 +92,6 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
   - Headers côté client et serveur
   - Données retournées (fuite de données, métadonnées inutiles…)
 
-<!-- markdownlint-disable no-emphasis-as-heading -->
 *Questions*
 
 Sécurité des données transmises:
@@ -126,16 +116,15 @@ Contrôles côté serveur
 
 #### Exploration automatique - Spider
 
-<!-- markdownlint-disable no-emphasis-as-heading -->
 *Actions*
 
 - Dans l’arborescence Sites, repérez l’URL du site → clic droit → Attaque → Client Spider → validez les réglages → Démarrer.
 - Surveillez en direct les URL découvertes, les paramètres trouvés et l’évolution de l’arborescence.
 - À la fin, comparez l’arborescence avant/après et identifiez les pages que vous n’aviez pas visitées manuellement.
 
-<!-- markdownlint-disable no-emphasis-as-heading -->
 *Questions*
 
+- Selon vous, que fait en soit la fonctionnalité Spider ?
 - Combien d’URL nouvelles ont été découvertes ?
 - Quelles pages/ressources n’étaient pas visibles dans l’interface mais ont été trouvées automatiquement ?
 - Le Spider détecte-t-il des endpoints d’API ou des paramètres GET ? Lesquels ?
