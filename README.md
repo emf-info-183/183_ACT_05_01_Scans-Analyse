@@ -35,6 +35,7 @@ L'objectif général de cette activité est de vous amenez à explorer une appli
 - Vérifiez que Docker est installé et en cours d'exécution sur votre poste de travail.
 - Lancez l'application `OWASP Juice Shop` en démarrant le service correspondant dans `docker-compose`, fourni dans ce repository. L'application est lancée, par défaut, sur le port **3000**.
 - Vérifier, à travers un navigateur, que l'application est fonctionnelle.
+- Partie admin : `admin@juice-sh.op / admin123`
 
 ### Utilisation OWASP ZAP
 
@@ -178,3 +179,21 @@ Le fuzzing consiste à envoyer automatiquement une grande variété de valeurs a
 
 - Quels types de valeurs ont provoqué une réponse différente (code HTTP, contenu, taille) ?
 - Le serveur semble-t-il valider correctement les paramètres fuzzés ?
+
+#### Rejouer une requête — Request Replay
+
+*Actions*
+
+- Dans History, sélectionnez une requête intéressante (ex. <http://localhost:3000/rest/user/login>).
+- Clic droit → Rejouer la requête (ou Open/Resend with Request Editor) → modifiez un paramètre (id, body JSON, cookie…) → envoyez la requête à nouveau.
+- Comparez la réponse obtenue avec la réponse originale.
+
+*Questions*
+
+- La réponse change-t-elle lorsque vous modifiez un paramètre clé ?
+- Le serveur renvoie-t-il une erreur prévisible ou un comportement inattendu ?
+
+## Ressources
+
+[Tutoriel OWASP ZAP : Guide Complet pour Débutants](youtube.com/watch?v=7ABK_nI5Lrs)
+<!-- [OWASP ZAP :: Attaquer un service Web (Piratage éthique)](https://www.youtube.com/watch?v=xJYUvEvpeTE) -->
