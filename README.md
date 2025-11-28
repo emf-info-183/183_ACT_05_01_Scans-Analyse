@@ -63,6 +63,7 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
 
 #### Démarrage et configuration (proxy)
 
+<!-- markdownlint-disable no-emphasis-as-heading -->
 **Actions**
 
 - Lancer ZAP.
@@ -71,11 +72,13 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
 - Ouvrir le navigateur contrôlé par ZAP.
 - Naviguer librement dans l’application (home, produits, login, register…).
 
+<!-- markdownlint-disable no-emphasis-as-heading -->
 **Points à observer**
 
 - La fenêtre History se remplit avec chaque requête.
 - ZAP affiche les méthodes HTTP, les URLs, les statuts, la taille des réponses, etc.
 
+<!-- markdownlint-disable no-emphasis-as-heading -->
 **Questions**
 
 - Quelles sont les méthodes HTTP observées ?
@@ -85,6 +88,7 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
 
 #### Exploration automatique — Spider
 
+<!-- markdownlint-disable no-emphasis-as-heading -->
 **Actions**
 
 - Choisir une requête sensible :
@@ -97,6 +101,7 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
   - Headers côté client et serveur
   - Données retournées (fuite de données, métadonnées inutiles…)
 
+<!-- markdownlint-disable no-emphasis-as-heading -->
 **Questions**
 
 Sécurité des données transmises:
@@ -121,12 +126,14 @@ Contrôles côté serveur
 
 #### Exploration automatique - Spider
 
+<!-- markdownlint-disable no-emphasis-as-heading -->
 **Actions**
 
 - Dans l’arborescence Sites, repérez l’URL du site → clic droit → Attaque → Client Spider → validez les réglages → Démarrer.
 - Surveillez en direct les URL découvertes, les paramètres trouvés et l’évolution de l’arborescence.
 - À la fin, comparez l’arborescence avant/après et identifiez les pages que vous n’aviez pas visitées manuellement.
 
+<!-- markdownlint-disable no-emphasis-as-heading -->
 **Questions**
 
 - Combien d’URL nouvelles ont été découvertes ?
