@@ -8,9 +8,9 @@
 
 ## Introduction
 
-Dans cette activité **“Scans et analyse”**, vous allez découvrir comment analyser une application Web à l’aide d’outils professionnels utilisés dans le domaine de la cybersécurité. L’application sur laquelle vous travaillerez est **OWASP Juice Shop**, une application Web moderne développée en Node.js et Angular. Elle sert de support pédagogique pour apprendre à observer le comportement d’un site, analyser son architecture et comprendre les échanges entre le navigateur et le serveur. Il s'agit d'un site de commerce de jus de fruits. Pour faciliter le démarrage, elle vous est fournie dans le projet sous forme de **container Docker déjà prêt à l’emploi**, ce qui vous permet de la lancer rapidement et de travailler dans un environnement isolé.
+Dans cette activité **“Scans et analyse”**, vous allez découvrir comment analyser une application Web à l’aide d’un outil professionnel utilisés dans le domaine de la cybersécurité. L’application sur laquelle vous travaillerez est **OWASP Juice Shop**, une application Web moderne développée en Node.js et Angular. Elle sert de support pédagogique pour apprendre à observer le comportement d’un site, analyser son architecture et comprendre les échanges entre le navigateur et le serveur. Il s'agit d'un site de commerce de jus de fruits. Pour faciliter le démarrage, elle vous est fournie dans le projet sous forme de **container Docker déjà prêt à l’emploi**, ce qui vous permet de la lancer rapidement et de travailler dans un environnement isolé.
 
-Une fois l’application en place, vous allez prendre en main trois outils essentiels : **OWASP ZAP** ou **Burp Suite Community**. Chacun de ces outils vous permettra d’aborder l’analyse sous un angle différent. 
+Une fois l’application en place, vous allez prendre en main un outil essentiel : **OWASP ZAP** . Cet outil outils vous permettra d’aborder l’analyse sous un angle différent.
 
 Voici ce que vous pourrez, entre autres, faire avec ces outils :
 
@@ -22,22 +22,13 @@ Voici ce que vous pourrez, entre autres, faire avec ces outils :
 - Fuzzer des paramètres pour observer les réactions de l’application.
 - Examiner chaque requête et réponse dans un historique clair et structuré.
 
-### Burp Suite Community
-
-- Intercepter, modifier et rejouer les requêtes envoyées à l’application.
-- Observer les échanges précis entre le frontend et les API du backend.
-- Tester manuellement des variations de paramètres dans les endpoints.
-- Utiliser “Repeater” pour analyser en profondeur le fonctionnement d’un service.
-- Comprendre comment un attaquant construit et manipule des requêtes.
-
 L’objectif de cet activité est de vous familiariser avec l'interfaces, les fonctionnalités et le rôle dans un processus complet d’audit d’application Web de l'application OWASP ZAP.
 
-Cette activité vous permettra de comprendre comment ces outils sont utilisés, **de manière générale** dans un audit de sécurité et de développer votre capacité d’analyse.
-
+Cette activité vous permettra de comprendre comment cet outil est utilisé, **de manière générale**, dans un audit de sécurité et de développer votre capacité d’analyse.
 
 ## Travail à réaliser
 
-L'objectif général de cette activité est de vous amenez à explorer une application Web vulnérable, à intercepter le trafic, à cartographier l’application, puis à identifier des défauts de configuration et vulnérabilités simples :
+L'objectif général de cette activité est de vous amenez à explorer une application Web vulnérable, à intercepter le trafic, à cartographier l’application, puis à identifier des défauts de configuration et vulnérabilités simples.
 
 ### OWASP Juice Shop
 
@@ -47,7 +38,7 @@ L'objectif général de cette activité est de vous amenez à explorer une appli
 
 ### Utilisation OWASP ZAP
 
-**Objectif :** Apprendre à intercepter, analyser et cartographier une application Web via OWASP ZAP.Comprendre la logique “proxy → exploration → scan → analyse”.
+**Objectif :** Apprendre à intercepter, analyser et cartographier une application Web via OWASP ZAP. Comprendre la logique “proxy → exploration → scan → analyse”.
 Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un navigateur et le serveur Web.
 
 #### Installation
@@ -56,6 +47,8 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
 - Lancer l'application.
 
 #### Démarrage et configuration (proxy)
+
+Le démarrage et la configuration du proxy dans OWASP ZAP consistent à lancer l’outil, diriger le navigateur à travers son proxy interne et ainsi intercepter tout le trafic HTTP/HTTPS généré par l’application afin d’en analyser chaque requête et réponse.
 
 *Actions*
 
@@ -76,9 +69,11 @@ Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un
 - Quels paramètres sont envoyés dans une requête de login ou lorsque vous ajoutez un jus dans votre panier ?
 - Y a-t-il des cookies ? Si oui, que contiennent-ils ?
 - Quels en-têtes HTTP repères-vous ? A quoi servent-ils ?
-- Où trouvez-vous les éventuelles alertes relevées dans durant cette exploration manuelle ? De quel type sont-elles ?
+- Où trouvez-vous les éventuelles alertes relevées durant cette exploration manuelle ? De quel type sont-elles ?
 
 #### Analyse d’une requête individuelle
+
+L’analyse d’une requête individuelle consiste à examiner en détail les paramètres, headers, cookies et réponses d’une requête HTTP afin d’identifier des comportements, données ou faiblesses révélant une vulnérabilité potentielle.
 
 *Actions*
 
@@ -116,6 +111,8 @@ Contrôles côté serveur
 
 #### Exploration automatique - Spider
 
+Le Spider analyse automatiquement les liens et formulaires d’un site pour découvrir l’arborescence complète de ses pages et ressources accessibles sans exécuter de JavaScript.
+
 *Actions*
 
 - Dans l’arborescence Sites, repérez l’URL du site → clic droit → Attaque → Client Spider → validez les réglages → Démarrer.
@@ -124,7 +121,6 @@ Contrôles côté serveur
 
 *Questions*
 
-- Selon vous, que fait en soit la fonctionnalité Spider ?
 - Combien d’URL nouvelles ont été découvertes ?
 - Quelles pages/ressources n’étaient pas visibles dans l’interface mais ont été trouvées automatiquement ?
 - Le Spider détecte-t-il des endpoints d’API ou des paramètres GET ? Lesquels ?
@@ -132,6 +128,8 @@ Contrôles côté serveur
 - Pourquoi un attaquant tire-t-il avantage d’un mapping complet du site ? Donnez deux exemples.
 
 #### Exploration avancée — Ajax Spider
+
+L’Ajax Spider explore automatiquement une application en exécutant son JavaScript et en simulant des actions utilisateur afin de découvrir les pages et endpoints dynamiques non détectés par un spider classique.
 
 *Actions*
 
@@ -149,6 +147,8 @@ Contrôles côté serveur
 
 #### Scan actif — Active Scan
 
+Le scan actif consiste à envoyer automatiquement une série de tests d’attaque (injections, manipulations de requêtes, vérifications de sécurité) afin d’identifier des vulnérabilités potentielles dans l’application.
+
 *Actions*
 
 - Dans Sites, sélectionnez l’URL → clic droit → Include in Context (Default Context).
@@ -162,3 +162,19 @@ Contrôles côté serveur
 - ZAP identifie-t-il des points d’injection potentiels (SQLi, XSS, paramètres non filtrés) ? Sur quelles URL ?
 - Des pages semblent-elles particulièrement sensibles (login, API, admin) selon les alertes obtenues ?
 - Quelle amélioration de sécurité simple recommanderiez-vous en priorité au développeur, sur la base des résultats ?
+
+#### Fuzzing — Fuzzer
+
+Le fuzzing consiste à envoyer automatiquement une grande variété de valeurs anormales ou malveillantes à un paramètre pour observer comment l’application réagit et détecter d’éventuelles vulnérabilités.
+
+*Actions*
+
+- Dans History, choisissez une requête qui contient un paramètre (ex :<http://localhost:3000/rest/products/1/reviews>).
+- Clic droit sur le paramètre → Attaque → Fuzzer (Générateur de bruit)….
+- Sélectionnez le paramètre à fuzzzer → ajoutez une liste de charges (injections simples, valeurs numériques, chaînes invalides) → lancez le fuzzing.
+- Observez les variations : codes HTTP, tailles de réponse, messages d’erreur, comportements anormaux.
+
+*Questions*
+
+- Quels types de valeurs ont provoqué une réponse différente (code HTTP, contenu, taille) ?
+- Le serveur semble-t-il valider correctement les paramètres fuzzés ?
