@@ -7,7 +7,7 @@
 
 ## Introduction
 
-Dans cette activité **“Scans et analyse”**, vous allez découvrir comment analyser une application Web à l’aide d’outils professionnels utilisés dans le domaine de la cybersécurité. L’application sur laquelle vous travaillerez est **OWASP Juice Shop**, une application Web moderne développée en Node.js et Angular. Elle sert de support pédagogique pour apprendre à observer le comportement d’un site, analyser son architecture et comprendre les échanges entre le navigateur et le serveur. Pour faciliter le démarrage, elle vous est fournie dans le projet sous forme de **container Docker déjà prêt à l’emploi**, ce qui vous permet de la lancer rapidement et de travailler dans un environnement isolé.
+Dans cette activité **“Scans et analyse”**, vous allez découvrir comment analyser une application Web à l’aide d’outils professionnels utilisés dans le domaine de la cybersécurité. L’application sur laquelle vous travaillerez est **OWASP Juice Shop**, une application Web moderne développée en Node.js et Angular. Elle sert de support pédagogique pour apprendre à observer le comportement d’un site, analyser son architecture et comprendre les échanges entre le navigateur et le serveur. Il s'agit d'un site de commerce de jus de fruits. Pour faciliter le démarrage, elle vous est fournie dans le projet sous forme de **container Docker déjà prêt à l’emploi**, ce qui vous permet de la lancer rapidement et de travailler dans un environnement isolé.
 
 Une fois l’application en place, vous allez prendre en main trois outils essentiels : **OWASP ZAP**, **Burp Suite Community** et **Nikto**. Chacun de ces outils vous permettra d’aborder l’analyse sous un angle différent. L’objectif est de vous familiariser avec leurs interfaces, leurs fonctionnalités et leur rôle dans un processus complet d’audit d’application Web.
 
@@ -40,187 +40,129 @@ Cette activité vous permettra de comprendre comment ces outils sont utilisés d
 
 ## Travail à réaliser
 
+L'objectif général de cette activité est de vous amenez à explorer une application Web vulnérable, à intercepter le trafic, à cartographier l’application, puis à identifier des défauts de configuration et vulnérabilités simples via trois approches différentes :
+
+- Proxy interactif (ZAP / Burp)
+- Scan automatisé (Nikto)
+
 ### OWASP Juice Shop
 
 - Vérifiez que Docker est installé et en cours d'exécution sur votre poste de travail.
 - Lancez l'application `OWASP Juice Shop` en démarrant le service correspondant dans `docker-compose`, fourni dans ce repository. L'application est lancée, par défaut, sur le port **3000**.
+- Vérifier, à travers un navigateur, que l'application est fonctionnelle.
 
 ### Utilisation OWASP ZAP
+
+**Objectif :** Apprendre à intercepter, analyser et cartographier une application Web via OWASP ZAP.Comprendre la logique “proxy → exploration → scan → analyse”.
+Petit rappel : proxy → intercepte et analyse les échanges HTTP/HTTPS entre un navigateur et le serveur Web.
 
 #### Installation
 
 - Télécharger et installer le logiciel **OWASP ZAP** ([Téléchargement](https://www.zaproxy.org/download/)).
 - Lancer l'application.
 
-#### Interception et analyse du trafic HTTP/HTTPS
+#### Démarrage et configuration (proxy)
 
-**Objectif :** Lancer un navigateur configuré automatiquement par ZAP via Manual Explore, accéder à <http://localhost:3000>, et analyser ce que ZAP capture.
+**Actions**
 
-**Consigne :**
+- Lancer ZAP.
+- Aller dans Démarrage rapide → Manuel Explore.
+- Entrer l’URL de l’application : `http://localhost:3000`.
+- Ouvrir le navigateur contrôlé par ZAP.
+- Naviguer librement dans l’application (home, produits, login, register…).
 
-1. Ouvrir OWASP ZAP et créer une session temporaire.
-2. Dans le panneau principal, aller dans Démarrage rapide.
-3. Cliquer sur Manual Explore. Dans le champ d’URL, saisir : `http://localhost:3000`
-4. Choisir un navigateur proposé par ZAP (Chrome ou Firefox, selon ce qui est disponible).
-5. Valider → ZAP lance automatiquement un navigateur configuré avec le proxy.
-6. Naviguer dans l’application : pages, formulaires, actions simples.
-   1. Utiliser le compte `admin@juice-sh.op` / `admin123`.
-   2. Charger la page d’accueil → observer les premières requêtes.
-   3. Cliquer sur un produit → repérer les endpoints utilisés.
-   4. Ajouter un élément au panier → analyser la requête POST.
-   5. Inspecter les cookies et la session.
-7. Dans ZAP : analyser History, Sites, et les vues Request/Response.
-8. Trouver le moyen d'ajouter le site `http://localhost:3000` dans un contexte et de n'afficher que le contexte lié à ce site.
+**Points à observer**
 
-**Questions :**
+- La fenêtre History se remplit avec chaque requête.
+- ZAP affiche les méthodes HTTP, les URLs, les statuts, la taille des réponses, etc.
 
-- Identifier au moins trois éléments utiles pour un audit (ex. : cookies, endpoints, paramètres, requêtes POST).
-- Expliquer brièvement ce que ces informations permettraient à un attaquant ou un auditeur de comprendre.
+**Questions**
 
-**Réponses possibles :**
+- Quelles sont les méthodes HTTP observées ?
+- Quels paramètres sont envoyés dans une requête de login ou lorsque vous ajoutez un jus dans votre panier ?
+- Y a-t-il des cookies ? Si oui, que contiennent-ils ?
+- Quels en-têtes HTTP repères-tu ? A quoi servent-ils ?
 
-- Les endpoints exposés :
-ex. /api/products, /api/login, /api/cart, /api/orders
-→ permet de comprendre la structure interne de l’application.
+#### Exploration automatique — Spider
 
-- Les paramètres transmis :
-ex. GET /api/product?id=4 ou JSON d’un formulaire
-→ utile pour repérer les surfaces d’attaque (IDOR, injections…).
+**Actions**
 
-- Les cookies et la session :
-ex. un cookie de session non marqué HttpOnly, Secure ou SameSite.
-→ indication d’une gestion de session potentiellement vulnérable.
+- Choisir une requête sensible :
+  - /login, /register, /cart, /api/orders, /api/products, etc.
+- Ouvrir l’onglet Request puis Response.
+  - Inspecter :
+  - Paramètres transmis
+  - Format du body (JSON, form-data…)
+  - Cookies (session, JWT…)
+  - Headers côté client et serveur
+  - Données retournées (fuite de données, métadonnées inutiles…)
 
-- Les méthodes HTTP utilisées :
-ex. GET, POST, PUT, DELETE
-→ permet d’analyser les actions sensibles (suppression, modification…).
+**Questions**
 
-- Les réponses du serveur :
-ex. codes 200, 401, 403, 500
-→ indique comment l'application gère erreurs et autorisations.
+Sécurité des données transmises:
 
-- Les headers manquants ou faibles :
-ex. X-Frame-Options, Content-Security-Policy, Strict-Transport-Security.
-→ points faibles dans la sécurité globale.
+- Les données sensibles (mot de passe, identifiant, token…) sont-elles chiffrées ou envoyées en clair ? Si oui, expliquer le risque.
+- Le contenu de la requête donne-t-il des indications sur une faille d'injection possible ? (Ex : paramètres concaténés dans une query SQL, absence de filtres visibles…)
 
-- Les ressources accessibles sans authentification :
-→ possible problème d’autorisation.
-  
-#### Exploration automatiquement
+Analyse des cookies et sessions:
 
-**Objectif :** Comprendre comment OWASP ZAP peut cartographier automatiquement une application web via Spider et Ajax Spider, et analyser les ressources découvertes.
+- Le cookie de session contient-il une valeur prévisible (ex. 123 ou GUID non sécurisé) ? Si oui, quel risque de détournement de session ?
+- Le serveur renvoie-t-il un cookie avec les attributs HttpOnly, Secure, SameSite ? Quels attributs manquent ? Quels risques associés ?
 
-**C’est quoi un spider ?** Un spider (crawler) est un robot d’exploration : il parcourt automatiquement une appli web en suivant les liens classiques trouvés dans le HTML (href, src, formulaires simples), pour construire l’arborescence du site. Limite : il voit mal ce qui est généré par JavaScript (SPA, contenus chargés en AJAX).
+Analyse de la réponse retour
 
-**C’est quoi un AJAX spider ?**  AJAX Spider sert à explorer les applis modernes où le contenu apparaît dynamiquement via JavaScript/AJAX (SPA, React/Vue/Angular). Il ouvre un vrai navigateur (piloté automatiquement), clique, remplit des champs, observe les changements du DOM et découvre des pages invisibles pour le spider classique. Plus lent et plus lourd.
+- La réponse contient-elle des informations internes non nécessaires ? (ex : stack trace, version du serveur, id interne, debug info)
+- La réponse JSON ou HTML expose-t-elle des données inutiles qui ne devraient pas être publiques ? (ex : email d’un utilisateur, ID interne, token, infos de commande d’un autre client…)
 
-**Consigne :**
+Contrôles côté serveur
 
-1. Dans ZAP, vérifier que l’application <http://localhost:3000> est dans le Scope.
-2. Clic droit sur l’URL → Attack → Spider… 
-   1. Lancer le Spider classique.
-3. Une fois terminé, refaire : Attack → Ajax Spider…
-   1. Lancer le scanner dynamique basé sur un navigateur.
-4. Observer dans Sites toutes les URLs découvertes automatiquement.
-5. Analyser dans History les requêtes générées par les spiders.
+- Le serveur semble-t-il valider les paramètres ?
+- Les codes HTTP retournés sont-ils cohérents ? (ex : 200 pour une erreur → fuite d’informations)
 
-**Questions :**
+#### Exploration automatique - Spider
 
-- Identifier au moins trois éléments utiles découverts grâce à ces outils.
-- Expliquer ce qu’un auditeur peut en déduire concernant la structure ou les surfaces d’attaque de l’application.
+**Actions**
 
-**Réponses possibles :**
+- Dans l’arborescence Sites, repérez l’URL du site → clic droit → Attaque → Client Spider → validez les réglages → Démarrer.
+- Surveillez en direct les URL découvertes, les paramètres trouvés et l’évolution de l’arborescence.
+- À la fin, comparez l’arborescence avant/après et identifiez les pages que vous n’aviez pas visitées manuellement.
 
-- Des endpoints non visibles depuis le site
-- La structure complète de l’arborescence. Toutes les pages accessibles directement ou indirectement.
-- Des ressources oubliées ou non protégées
-- Des appels AJAX invisibles
-- Des formulaires ou paramètres exploitables
+**Questions**
 
-#### Scan actif
+- Combien d’URL nouvelles ont été découvertes ?
+- Quelles pages/ressources n’étaient pas visibles dans l’interface mais ont été trouvées automatiquement ?
+- Le Spider détecte-t-il des endpoints d’API ou des paramètres GET ? Lesquels ?
+- Des ressources semblent-elles sensibles (admin, backup, config…) ? Pourquoi est-ce un problème ?
+- Pourquoi un attaquant tire-t-il avantage d’un mapping complet du site ? Donnez deux exemples.
 
-**Objectif :** Exécuter un scan actif dans OWASP ZAP afin de détecter automatiquement des comportements potentiellement dangereux (injections, XSS, IDOR, mauvaise configuration, etc.), puis analyser les résultats.
+#### Exploration avancée — Ajax Spider
 
-**C'est quoi un scan actif ?** Un scan actif dans OWASP ZAP est une analyse offensive et automatisée où ZAP envoie volontairement des requêtes modifiées, malformées ou malveillantes à l’application pour tester sa résistance. En clair → ZAP attaque l’application (de façon contrôlée) pour détecter des vulnérabilités.
+**Actions**
 
-**Consigne :**
+- Dans Sites, sélectionnez l’URL → clic droit → Attaque → Ajax Spider… → lancez l’exploration.
+- Observez la navigation automatique dans le navigateur intégré : clics simulés, chargements dynamiques, requêtes Ajax interceptées.
+- Comparez ensuite les URL trouvées avec celles du Spider classique.
 
-1. Vérifier que l’URL de l’application <http://localhost:3000> est dans le Scope.
-2. Naviguer rapidement dans l’application via Manual Explore (Démarrage rapide) pour que ZAP connaisse quelques endpoints.
-3. Dans le panneau Sites, clic droit sur la racine de l’application.
-4. Sélectionner Attack → Active Scan…
-5. Paramétrer : laisser par défaut
-6. Lancer le scan actif.
-7. Observer en direct l’analyse dans l’onglet Active Scan.
-8. Une fois terminé, aller dans l’onglet Alerts.
+**Questions**
 
-**Questions :**
+- L’Ajax Spider a-t-il découvert des URL supplémentaires par rapport au Spider classique ? Lesquelles ?
+- Quels endpoints ou actions dynamiques (JS, XHR, API) ont été repérés uniquement via l’Ajax Spider ?
+- Pourquoi un site fortement dépendant du JavaScript nécessite-t-il ce type d’exploration ?
+- Quelles zones de l’application semblent difficiles à explorer pour l’un ou l’autre des deux spiders ?
+- Quel intérêt un attaquant retire-t-il de découvrir des endpoints dynamiques non exposés dans l’UI ?
 
-- Identifier au moins trois alertes détectées automatiquement (ou potentiellement détectables) et expliquer leur signification.
-- Décrire ce qu’un auditeur ou un attaquant pourrait déduire de ces alertes et pourquoi elles sont importantes.
+#### Scan actif — Active Scan
 
-**Réponses possibles :**
+**Actions**
 
-- XSS potentiel (Reflected ou Stored)
-- Injection SQL potentielle
-- Directory Browsing activé
-- Headers de sécurité manquants
-- Cookie non sécurisé
-- Endpoints sensibles accessibles sans authentification
-- Possible IDOR
+- Dans Sites, sélectionnez l’URL → clic droit → Include in Context (Default Context).
+- Ensuite → clic droit → Attaque → Analyse/Balayage active… → lancez le scan.
+- Surveillez les tests exécutés (injections, XSS, vérifications de headers, fuzzing automatique) et observez les alertes générées dans le panneau dédié.
 
-#### Fuzzer des paramètres
+**Questions**
 
-**Objectif :** Utiliser le Fuzzer de ZAP pour envoyer automatiquement des variations de paramètres à l’application, afin d’observer comment elle réagit aux entrées inattendues : erreurs, comportements anormaux, messages internes, etc.
-
-Fuzzer = envoyer une série de valeurs différentes dans un paramètre pour tester :
-
-- comment l’application les traite,
-- si elle valide correctement ses entrées,
-- si elle renvoie des erreurs, des fuites d’informations, ou des comportements inattendu
-  
-**Consigne :**
-
-1. Ouvrir OWASP ZAP et naviguer une fois dans l’application via Manual Explore pour capturer quelques requêtes
-2. Dans l’onglet History, choisir une requête contenant un paramètre intéressant :
-   - URL query param (?id=4)
-   - Paramètre POST
-   - Champ JSON ({"productId":4})
-3. Clic droit sur cette requête → Attack → Fuzz… (Générer du bruit)
-4. Sélectionner le paramètre à fuzzer dans la zone “Payloads”.
-5. Choisir un jeu de valeurs (payloads), par exemple :
-    - Numbers (1–100),
-    - Injection Strings,
-    - Special Characters,
-    - File inclusion payloads,
-    - etc.
-6. Lancer le Fuzzer.
-7. Observer les colonnes :
-    - Code HTTP
-    - Taille de réponse
-    - Temps de réponse
-
-**Questions :**
-
-- Identifier au moins trois réactions anormales ou intéressantes de l’application.
-- Expliquer ce que ces réactions révèlent sur la robustesse (ou non) de l’application.
-
-**Réponses possibles :**
-
-- Codes d’erreur anormaux : 500, 400, 404 pour certains inputs → mauvaise gestion des entrées.
-- Messages internes du serveur (stack traces, SQL errors) → fuite d’informations.
-- Variation soudaine de la taille de la réponse → indice d’un traitement particulier (possible injection).
-- Modifications du contenu retourné (ex : afficher un autre produit en changeant un ID) → IDOR.
-- Temps de réponse anormalement long sur certains payloads → risque d’injection ou de boucle lourde.
-
-
-- Absence ou faiblesse de validation des entrées
-→ L’application accepte n’importe quoi sans contrôle.
-- Possibilité d’injections XSS ou SQLi
-→ Si certains payloads donnent une réponse différente.
-- IDOR (Insecure Direct Object Reference)
-→ En modifiant un ID, l’utilisateur peut accéder à des données d’un autre.
-- Fuite d’informations techniques
-→ Messages SQL, erreurs JavaScript, traces serveur.
-- Manque de robustesse
-→ Crashes, comportements inattendus → application instable face à des inputs contrôlés.
+- Quelle est la première alerte détectée ? Quel niveau de risque lui est associé ?
+- Le scan signale-t-il des headers de sécurité manquants (CSP, X-Frame-Options, HSTS…) ? Lesquels ?
+- ZAP identifie-t-il des points d’injection potentiels (SQLi, XSS, paramètres non filtrés) ? Sur quelles URL ?
+- Des pages semblent-elles particulièrement sensibles (login, API, admin) selon les alertes obtenues ?
+- Quelle amélioration de sécurité simple recommanderiez-vous en priorité au développeur, sur la base des résultats ?
